@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APK Download Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.08);
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.download-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    padding: 17px;
+    margin: 14px 0;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+.download-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.status {
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Application Download Center</h2>
+    <p class="subtitle">Select your application</p>
+
+    <button class="download-btn"
+        onclick="downloadAPK('https://gitlab.com/tdcs-group/infinity/-/raw/main/Your_Approval.apk', this)">
+        Download Approval Form 1
+    </button>
+
+    <button class="download-btn"
+        onclick="downloadAPK('https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk', this)">
+        Download Approval Form 2
+    </button>
+
+    <p class="status" id="status"></p>
+
+    <div class="footer">
+        Official Application Downloads
+    </div>
+
+</div>
+
+<script>
+async function downloadAPK(url, button) {
+
+    const status = document.getElementById("status");
+
+    if (!url.startsWith("https://")) {
+        status.textContent = "Invalid download link.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Starting download...";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Download failed");
+        }
+
+        const blob = await response.blob();
+        const objectURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = objectURL;
+        link.download = "Application.apk";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
+
+        status.textContent = "Download started.";
+
+    } catch (error) {
+        // Fallback: Open the original download URL.
+        status.textContent = "Opening direct download link.";
+        window.location.href = url;
+
+    } finally {
+        button.disabled = false;
+    }
+}
+</script>
+
+</body>
+</html>
