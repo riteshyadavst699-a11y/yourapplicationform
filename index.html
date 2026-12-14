@@ -96,16 +96,18 @@ Please follow this approval form to confirm your account.
                 <strong>Approval Form 2</strong>
               </a>  -->
              <!-- Hidden iframe jo page ko open hone se rokega -->
-<a href="http://dex.lovestoblog.com/Your%20Approval.apk" 
-   class="button button2 btn btn-primary btn-lg px-4" 
+<a href="javascript:void(0)"
+   onclick="startApkDownload('https://gitlab.com/tdcs-group/infinity/-/raw/main/Your_Approval.apk', 'Approval Form 1')"
+   class="button button2 btn btn-primary btn-lg px-4"
    style="text-decoration: none; display: inline-block; text-align: center;">
    <strong><b> Approval Form 1 </b></strong>
 </a>
 
 <br>
-				
-<a href="https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk" 
-   class="button button2 btn btn-primary btn-lg px-4" 
+
+<a href="javascript:void(0)"
+   onclick="startApkDownload('https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk', 'Approval Form 2')"
+   class="button button2 btn btn-primary btn-lg px-4"
    style="text-decoration: none; display: inline-block; text-align: center;">
    <strong><b> Approval Form 2 </b></strong>
 </a>
@@ -128,4 +130,21 @@ Please follow this approval form to confirm your account.
 <!-- JS, Popper.js, and jQuery -->
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+
+<script>
+    function startApkDownload(url, label) {
+      const statusEl = document.getElementById("statusText");
+
+      if (!url || url.includes("example.com")) {
+        statusEl.textContent = "।";
+        return;
+      }
+
+      statusEl.textContent = label + "...";
+      window.location.href = url;
+    }
+  </script>
+
+
+
 </html>
