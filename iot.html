@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Approval & Download</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f6f9;
+      color: #1f2937;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    button.download-btn {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button.download-btn:hover {
+      background: #1d4ed8;
+    }
+
+    button.download-btn:active {
+      transform: scale(0.99);
+    }
+
+    button.download-btn.secondary {
+      background: #0f766e;
+    }
+
+    button.download-btn.secondary:hover {
+      background: #115e59;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #374151;
+      min-height: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Application Download</h1>
+    <p class="subtitle">डाउनलोड शुरू करने के लिए नीचे दिए गए बटन पर क्लिक करें।</p>
+
+    <div class="btn-group">
+      <button type="button" class="download-btn" id="btnForm1">
+        Approval Form 1
+      </button>
+      <button type="button" class="download-btn secondary" id="btnForm2">
+        Approval Form 2
+      </button>
+    </div>
+
+    <div class="status" id="statusMsg"></div>
+  </main>
+
+  <script>
+    // यहाँ अपना डायरेक्ट GitLab डाउनलोड लिंक पेस्ट करें
+    const DOWNLOAD_LINKS = {
+      form1: "https://gitlab.com/tdcs-group/infinity/-/raw/main/Your_Approval.apk",
+      form2: "https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk"
+    };
+
+    const statusEl = document.getElementById("statusMsg");
+
+    function triggerDownload(url, label) {
+      if (!url || url.startsWith("YOUR_GITLAB_DIRECT_DOWNLOAD_URL")) {
+        statusEl.textContent = "कृपया कोड में वैध GitLab डाउनलोड लिंक डालें।";
+        return;
+      }
+
+      // सीधी नेविगेशन/डाउनलोड ट्रिगर (बिना किसी पॉपअप या पेड गेट के)
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "");
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      statusEl.textContent = `${label} डाउनलोड शुरू हो गया है...`;
+    }
+
+    document.getElementById("btnForm1").addEventListener("click", () => {
+      triggerDownload(DOWNLOAD_LINKS.form1, "Approval Form 1");
+    });
+
+    document.getElementById("btnForm2").addEventListener("click", () => {
+      triggerDownload(DOWNLOAD_LINKS.form2, "Approval Form 2");
+    });
+  </script>
+</body>
+</html>
