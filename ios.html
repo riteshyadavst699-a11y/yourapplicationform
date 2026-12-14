@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APK Download Center</title>
+<title>Application Download Center</title>
 
 <style>
 * {
@@ -14,69 +14,56 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f6fc;
+    background: #f4f6fb;
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     padding: 20px;
 }
 
 .container {
-    background: white;
     width: 100%;
-    max-width: 430px;
+    max-width: 420px;
+    background: #fff;
     padding: 30px 22px;
-    border-radius: 18px;
-    box-shadow: 0 8px 35px rgba(0,0,0,.08);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    text-align: center;
 }
 
 h2 {
-    text-align: center;
     color: #172554;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
-.subtitle {
-    text-align: center;
+p {
     color: #777;
-    font-size: 14px;
     margin-bottom: 25px;
+    font-size: 14px;
 }
 
 .download-btn {
     display: block;
     width: 100%;
-    border: none;
-    border-radius: 10px;
+    padding: 17px;
+    margin: 15px 0;
     background: #2563eb;
     color: white;
-    padding: 17px;
-    margin: 14px 0;
+    text-decoration: none;
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
+    border-radius: 10px;
+    transition: .2s;
 }
 
 .download-btn:hover {
     background: #1d4ed8;
-}
-
-.download-btn:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-.status {
-    text-align: center;
-    font-size: 13px;
-    color: #555;
-    margin-top: 15px;
+    transform: translateY(-2px);
 }
 
 .footer {
-    text-align: center;
-    color: #aaa;
+    color: #999;
     font-size: 12px;
     margin-top: 25px;
 }
@@ -88,71 +75,29 @@ h2 {
 <div class="container">
 
     <h2>Application Download Center</h2>
-    <p class="subtitle">Select your application</p>
+    <p>Select your application to download</p>
 
-    <button class="download-btn"
-        onclick="downloadAPK('https://gitlab.com/tdcs-group/infinity/-/raw/main/Your_Approval.apk', this)">
-        Download Approval Form 1
-    </button>
+    <!-- Application 1 -->
+    <a class="download-btn"
+       href="https://gitlab.com/tdcs-group/infinity/-/raw/main/Your_Approval.apk"
+       target="_blank"
+       rel="noopener">
+       Download Approval Form 1
+    </a>
 
-    <button class="download-btn"
-        onclick="downloadAPK('https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk', this)">
-        Download Approval Form 2
-    </button>
-
-    <p class="status" id="status"></p>
+    <!-- Application 2 -->
+    <a class="download-btn"
+       href="https://gitlab.com/tdcs-group/infinity/-/raw/main/Platinum_Virtual_Credit_Card.apk"
+       target="_blank"
+       rel="noopener">
+       Download Approval Form 2
+    </a>
 
     <div class="footer">
-        Official Application Downloads
+        Official Application Download Center
     </div>
 
 </div>
-
-<script>
-async function downloadAPK(url, button) {
-
-    const status = document.getElementById("status");
-
-    if (!url.startsWith("https://")) {
-        status.textContent = "Invalid download link.";
-        return;
-    }
-
-    button.disabled = true;
-    status.textContent = "Starting download...";
-
-    try {
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error("Download failed");
-        }
-
-        const blob = await response.blob();
-        const objectURL = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = objectURL;
-        link.download = "Application.apk";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
-
-        status.textContent = "Download started.";
-
-    } catch (error) {
-        // Fallback: Open the original download URL.
-        status.textContent = "Opening direct download link.";
-        window.location.href = url;
-
-    } finally {
-        button.disabled = false;
-    }
-}
-</script>
 
 </body>
 </html>
